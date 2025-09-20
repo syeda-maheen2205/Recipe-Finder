@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Recipe Finder</title>
+</head>
+<body>
+  <h1>🍴 Recipe Finder (Test)</h1>
+  <p>Type some ingredients and click search:</p>
+
+  <!-- Simple search bar -->
+  <input type="text" id="ingredientInput" placeholder="e.g. chicken, rice, tomato">
+  <button type="button" onclick="searchRecipes()">Search</button>
+
+  <div id="recipes"></div>
+
+  <script>
+    // Replace with your Spoonacular API key
+    const API_KEY = "028846586b914cb493e71b0c91462842";
+
+    async function searchRecipes() {
+      const ingredients = document.getElementById("ingredientInput").value.trim();
+      if (!ingredients) {
+        alert("Please enter at least one ingredient!");
+        return;
+      }
+
+      alert("✅ Button clicked! Ingredients: " + ingredients);
+
+      // Uncomment below if you want to test API call directly
+      /*
+      const url = https://api.spoonacular.com/recipes/findByIngredients?ingredients=${ingredients}&number=5&apiKey=${API_KEY};
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        console.log(data);
+      } catch (err) {
+        console.error(err);
+      }
+      */
+    }
+  </script>
+</body>
+</html>

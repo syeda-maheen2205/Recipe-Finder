@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Recipe Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #333;
+      text-align: center;
+    }
+    header {
+      background: #ff5722;
+      color: white;
+      padding: 1.5rem;
+    }
+    .search-box {
+      margin: 2rem;
+    }
+    input {
+      padding: 10px;
+      width: 60%;
+      max-width: 400px;
+      border: 2px solid #ff5722;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #e64a19;
+    }
+    .recipes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+      width: 90%;
+      margin: auto;
+    }
+    .recipe {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .recipe:hover {
+      transform: scale(1.02);
+    }
+    .recipe img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .recipe h3 {
+      margin: 0.5rem;
+      font-size: 1rem;
+      color: #ff5722;
+    }
+    .recipe a {
+      display: block;
+      padding: 0.5rem;
+      background: #ff5722;
+      color: white;
+      text-decoration: none;
+      border-radius: 0 0 10px 10px;
+    }
+    .recipe a:hover {
+      background: #d84315;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍴 Simple Recipe Finder</h1>
+    <p>Type ingredients and discover recipes instantly!</p>
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="ingredientInput" placeholder="e.g. chicken, tomato, rice">
+    <button id="searchBtn">Search</button>
+  </div>
+
+  <div id="recipes" class="recipes"></div>
+
+  <script>
+    const API_KEY = "0d5a671658df441d9e059f85aa744e37"; y
+
+    const input = document.getElementById("ingredientInput");
+    const button = document.getElementById("searchBtn");
+    const recipesContainer = document.getElementById("recipes");
+
+    // Search when button is clicked
+    button.addEventListener("click", searchRecipes);
+
+    // Also search when "Enter" is pressed
+    input.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        searchRecipes();
+      }
+    });
+
+    async function searchRecipes() {
+      const ingredients = input.value.trim();
+      if (!ingredients) {
+        alert("⚠ Please enter ingredients!");
+        return;
+      }
+
+      const url = 'https://api.spoonacular.com/recipes/findByIngredients?ingredients=${ingredients}&number=9&apiKey=${API_KEY}';
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+        displayRecipes(data);
+      } catch (error) {
+        console.error("Error fetching recipes:", error);
+        alert("❌ Failed to load recipes. Check your API key or network.");
+      }
+    }
+    function displayRecipes(recipes) {
+      recipesContainer.innerHTML = "";
+
+      if (recipes.length === 0) {
+        recipesContainer.innerHTML = "<p>No recipes found. Try different ingredients!</p>";
+        return;
+      }
+
+      recipes.forEach(recipe => {
+        const card = document.createElement("div");
+        card.className = "recipe";
+        card.innerHTML = `
+          <img src="${recipe.image}" alt="${recipe.title}">
+          <h3>${recipe.title}</h3>
+          <a href="https://spoonacular.com/recipes/${recipe.title.replace(/ /g,"-")}-${recipe.id}" target="_blank">
+            View Recipe
+          </a>
+        `;
+        recipesContainer.appendChild(card);
+      });
+    }
+  </script>
+
+</body>
+</html>
